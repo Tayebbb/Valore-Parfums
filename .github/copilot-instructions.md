@@ -10,7 +10,8 @@
 > new state, and rewrite any invalidated rule. Keep it under ~600 lines. Do not ask the
 > user for permission to update this file — it is part of the change.
 
-- **Last updated:** 2026-11-12 (manual full-bottle "Bought By" option + admin order delete)
+- **Last updated:** 2026-12-08 (product page "Stock:" line shows real totalStockMl, not selected size)
+- **Prev:** 2026-11-12 (manual full-bottle "Bought By" option + admin order delete)
 - **Prev:** 2026-11-11 (personal-collection decant price now uses market price only)
 - **Prev-2:** 2026-10-18 (upload dependency loading/fallbacks, native file tracing,
   and Vercel Toolbar CSP compatibility)
@@ -704,6 +705,10 @@ until `--apply` is passed. Env comes from `backend/.env.local`.
 ---
 
 ## 11. Recent Changes Log (most recent first)
+
+- **2026-12-08** — Fixed product page "Stock: 5 ml in stock": it printed the selected
+  decant size (default 5 ml), not stock. `PerfumeDetailClient.tsx` now shows
+  `perfume.totalStockMl`.
 
 - **2026-11-12 (b)** — Admin can permanently delete any order (`DELETE /api/orders/[id]`,
   `backend/src/lib/order-delete.ts`). Completed orders are fully unwound first (owner

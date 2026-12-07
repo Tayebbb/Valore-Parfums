@@ -525,7 +525,7 @@ export default function PerfumePage({
           {/* Stock status */}
           {selectedOption === "decant" && <p className="text-xs text-[var(--text-muted)]">
             Stock: <span className={outOfStock || !selectedPrice?.available ? "text-[var(--error)]" : "text-[var(--success)]"}>
-              {outOfStock ? "Out of Stock" : selectedPrice ? `${selectedPrice.ml} ml ${selectedPrice.available ? "in stock" : "out of stock"}` : "No decant size currently available"}
+              {outOfStock ? "Out of Stock" : selectedPrice ? (selectedPrice.available ? `${Math.floor(Number(perfume.totalStockMl || 0))} ml in stock` : `${selectedPrice.ml} ml size out of stock`) : "No decant size currently available"}
             </span>
           </p>}
 
